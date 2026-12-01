@@ -545,15 +545,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-  // Proyecto Firebase PERSONAL (operatorio-personal), separado del comercial preop-f136d.
-  // Configuracion WEB del proyecto personal de Dr. Denis Cotzojay.
+  // COMPLETAR con la configuración WEB real del proyecto aptus-preop-sandbox.
+  // Nunca copiar credenciales/configuración de producción aquí.
+  // Configuración exclusiva para emuladores locales.
   const firebaseConfig = {
-    apiKey: "AIzaSyDO3zxd104M2HC_4-nwO3GF5jO-k2CiT7I",
-    authDomain: "operatorio-personal.firebaseapp.com",
-    projectId: "operatorio-personal",
-    storageBucket: "operatorio-personal.firebasestorage.app",
-    messagingSenderId: "678522258497",
-    appId: "1:678522258497:web:ccca4967051a7a79e232c0"
+    apiKey: "AIzaSyCVBHIC0iNuaRtnqCrgakPpHkF2N9Vs884",
+    authDomain: "preop-f136d.firebaseapp.com",
+    projectId: "preop-f136d",
+    storageBucket: "preop-f136d.firebasestorage.app",
+    messagingSenderId: "698348026655",
+    appId: "1:698348026655:web:8232e41035e5332b11ce2a"
   };
 
   let FB={ready:false, user:null, db:null, auth:null};
@@ -567,7 +568,7 @@
 
 
     FB.ready = true;
-    console.log("APTUS personal: nube operatorio-personal");
+    console.log("APTUS personal: nube preop-f136d");
   } catch(e) {
     console.error("Firebase local no disponible:", e);
   }
