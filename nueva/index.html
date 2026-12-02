@@ -6863,7 +6863,7 @@ async function checkLicenseConsulta(user, generacion=APTUS_SESSION_GENERATION){
   let plan="";
   let rol="";
 
-  if(user.uid===ADMIN_UID){
+  if(true){/*PERSONAL: acceso total sin reloj*/
     entitled=true;
   } else {
     try {
@@ -6943,7 +6943,7 @@ async function checkLicenseConsulta(user, generacion=APTUS_SESSION_GENERATION){
     return false;
   }
 
-  if(user.uid!==ADMIN_UID){
+  if(false){/*PERSONAL: sin servidor*/
     if(!APTUS_ACCESO_SERVIDOR || APTUS_ACCESO_SERVIDOR.uid!==user.uid) return false;
     entitled=APTUS_ACCESO_SERVIDOR.datos.modalidad==="pagado";
     if(entitled) membresia=APTUS_ACCESO_SERVIDOR.datos.venceEn;
@@ -6953,7 +6953,7 @@ async function checkLicenseConsulta(user, generacion=APTUS_SESSION_GENERATION){
   MI_PLAN=plan;
   MI_ROL=rol;
 
-  if(entitled && user.uid!==ADMIN_UID){
+  if(false){/*PERSONAL: sin reloj*/
     programarRelojAccesoAPTUS(APTUS_ACCESO_SERVIDOR.datos,user,generacion,APTUS_ACCESO_SERVIDOR.inicio);
   }else cancelarRelojAccesoAPTUS();
   mostrarAdminBtn(user.uid===ADMIN_UID);
