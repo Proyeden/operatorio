@@ -1,0 +1,74 @@
+/* P1464-A.2: secciones independientes; no cambia la valoración ni la impresión. */
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) .aptus-community-body{padding:22px 24px 26px;color:var(--ink,#14354a);font-size:15px;line-height:1.6}
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) h2{font-size:24px;line-height:1.3;margin:0 0 12px}
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) h3{font-size:19px;margin:20px 0 10px}
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) p{margin:10px 0}
+.aptus-community-notice{background:#edf7f8;border:1px solid #c8e2e4;padding:12px 14px;border-radius:6px}
+.aptus-community-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.aptus-community-body label{display:block;font-weight:600;margin:16px 0 6px}
+.aptus-community-body :is(input[type=text],select,textarea){font:inherit;color:inherit;box-sizing:border-box;width:100%;border:1px solid #a8c0ca;background:white;border-radius:6px;padding:11px;min-height:44px}
+.aptus-community-body textarea{min-height:150px;resize:vertical}
+.aptus-community-body .aptus-community-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:14px 0}.aptus-community-check input{width:19px;height:19px;flex:0 0 19px;margin-top:3px}
+.aptus-community-count{text-align:right;font-size:13px;color:#526a75}
+.aptus-community-actions,.aptus-community-code{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}.aptus-community-code input{flex:1 1 240px;font-family:monospace;letter-spacing:.05em}.aptus-community-code button{flex:0 0 auto}
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) button:not(.aptus-back){font:inherit;min-height:44px;padding:10px 16px;cursor:pointer;border-radius:6px;border:1px solid #087d88}
+.aptus-community-primary{background:#087d88;color:white}.aptus-community-secondary{background:white;color:#087078}
+:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) button:disabled{opacity:.55;cursor:default}
+.aptus-community-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}.aptus-community-heading h3{margin:0}
+.aptus-community-divider{border-top:1px solid #cbdde3;padding-top:20px;margin-top:24px}
+.aptus-community-status{display:block;background:#edf7f8;border:1px solid #c8e2e4;padding:12px;margin-top:16px;border-radius:6px;font-size:16px}.aptus-community-status[hidden]{display:none}
+.aptus-community-body :focus-visible{outline:3px solid #d28a18;outline-offset:3px}.aptus-community-body ol{padding-left:24px;margin:10px 0}
+.aptus-help-pending{border-top:1px solid #cbdde3;padding-top:14px;color:#526a75}.aptus-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#aptusSidebar :is(#aptusCuentaGrupo,#aptusAyudaGrupo) .aptus-nav-secondary{font-size:13px;line-height:1.4;padding:11px 10px}
+#aptusCodigoPagoCaja{padding:12px 0 16px;border-top:1px solid #cbdde3}#aptusCodigoPagoCaja label{display:block;font-size:15px;line-height:1.5}#aptusCodigoPagoCaja input{font:inherit;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #a8c0ca;border-radius:6px}#aptusCodigoPagoCaja button{min-height:44px;font:inherit;padding:10px;margin:8px;border:1px solid #087d88;background:#fff;color:#14354a;border-radius:6px}
+@media(max-width:700px){.aptus-community-grid{grid-template-columns:1fr;gap:0}:is(#aptusBuzon,#aptusReferidos,#aptusRecorrido) .aptus-community-body{padding:18px}.aptus-community-actions{align-items:flex-start}.aptus-community-actions span{overflow-wrap:anywhere}.aptus-community-code input{flex-basis:100%}}
+@media print{#aptusBuzon,#aptusReferidos,#aptusRecorrido{display:none!important}}
+
+/* Solo un grupo abierto; sin carril de scroll visible. Se conserva rueda y teclado. */
+#aptusSidebar .aptus-sidebar-inner>nav{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}
+#aptusSidebar .aptus-sidebar-inner>nav::-webkit-scrollbar{width:0;height:0}
+#aptusSidebar .aptus-sidebar-inner{padding-top:6px;padding-bottom:6px}
+#aptusSidebar .aptus-account-submenu{margin-top:2px;margin-bottom:4px}
+#aptusSidebar :is(#aptusCuentaGrupo,#aptusAyudaGrupo) .aptus-nav-secondary{padding:8px 8px}
+#aptusSidebar #aptusAyudaGrupo>summary>.aptus-nav-label{display:flex;align-items:center;justify-content:space-between}
+@media(min-width:801px){#aptusShell:not(.aptus-menu-open) #aptusAyudaGrupo .aptus-account-submenu{display:none}}
+
+/* Evitar anclaje de scroll mientras cambia la altura de los submenus. */
+#aptusSidebar .aptus-sidebar-inner>nav{overflow-anchor:none}
+#aptusSidebar .aptus-account-group{box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){#aptusSidebar .aptus-account-chevron{transition:none!important}}
+
+/* Referidos: beneficio y accion visibles, sin instrucciones repetidas. */
+#aptusReferidos .aptus-community-body :is(h2,h3){font-family:var(--aptus-ui-font,system-ui,sans-serif);font-weight:600}
+#aptusReferidos .aptus-ref-compact h2{font-size:22px;margin-bottom:10px}
+#aptusReferidos .aptus-ref-compact h3{font-size:17px;margin:16px 0 10px}
+#aptusReferidos .aptus-ref-condicion{color:var(--muted,#526a75);font-size:14px;margin:6px 0 18px}
+#aptusReferidos .aptus-ref-paso{font-size:14px;margin:10px 0 0}
+#aptusReferidos #aptusCodigoDatos[hidden]{display:none}
+#aptusReferidos .aptus-community-code{margin:8px 0}
+#aptusReferidos .aptus-ref-estado{margin-top:18px;padding-top:16px}
+#aptusReferidos .aptus-ref-estado h3{margin:0}
+#aptusReferidos .aptus-ref-limite{font-size:13px;color:var(--muted,#526a75);margin-top:16px}
+#aptusReferidos #aptusReferidoVinculo:empty{display:none}
+
+#aptusReferidos .aptus-ref-secuencia{padding-left:22px;margin:12px 0;line-height:1.6}
+#aptusReferidos .aptus-ref-secuencia li{margin:6px 0;padding-left:3px}
+#aptusReferidos .aptus-ref-condicion{margin:10px 0 18px}
+
+#aptusSidebar .aptus-account-group>summary[aria-expanded="false"] .aptus-account-chevron{transform:rotate(0deg)}
+#aptusSidebar .aptus-account-group>summary[aria-expanded="true"] .aptus-account-chevron{transform:rotate(90deg)}
+
+/* P1464-A.5: ancho suave y contenido estable del menu lateral. */
+#aptusSidebar{transition:width 260ms cubic-bezier(.2,.8,.2,1),flex-basis 260ms cubic-bezier(.2,.8,.2,1)}
+#aptusSidebar .aptus-sidebar-inner{width:232px;min-width:232px;max-width:232px}
+#aptusSidebar .aptus-nav-label{display:flex!important;align-items:center;opacity:1;transform:translateX(0);transition:opacity 180ms ease,transform 260ms cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#aptusSidebar .aptus-account-submenu{display:grid!important;grid-template-rows:1fr;opacity:1;transition:grid-template-rows 260ms cubic-bezier(.2,.8,.2,1),opacity 180ms ease,margin 260ms cubic-bezier(.2,.8,.2,1)}
+#aptusSidebar .aptus-submenu-inner{min-height:0;overflow:hidden}
+@media(min-width:801px){
+ #aptusShell:not(.aptus-menu-open) #aptusSidebar .aptus-nav-label{opacity:0;max-width:0;flex:0 0 0;transform:translateX(-4px);transition-delay:0s}
+ #aptusShell:not(.aptus-menu-open) #aptusSidebar .aptus-account-submenu{grid-template-rows:0fr;opacity:0;margin-top:0;margin-bottom:0;pointer-events:none}
+ #aptusShell:not(.aptus-menu-open) #aptusSidebar :is(button,summary){width:48px;gap:0}
+ #aptusShell.aptus-menu-open #aptusSidebar .aptus-nav-label{transition-delay:40ms}
+}
+@media(max-width:800px){#aptusSidebar .aptus-sidebar-inner{width:min(280px,86vw);min-width:min(280px,86vw);max-width:min(280px,86vw)}}
+@media(prefers-reduced-motion:reduce){#aptusSidebar,#aptusSidebar .aptus-nav-label,#aptusSidebar .aptus-account-submenu{transition:none!important}}

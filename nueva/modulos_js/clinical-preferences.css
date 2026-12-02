@@ -1,0 +1,42 @@
+/* Configuración compacta: el cuerpo se desplaza y Guardar permanece visible. */
+#aptusPreferencesModal .aptus-page-card{display:flex;flex-direction:column;max-height:calc(100dvh - var(--aptus-top,110px) - 40px)}
+#aptusPreferencesModal .modal-head{flex:0 0 auto}
+.aptus-preferences-body{padding:18px 20px;min-height:0;overflow-y:auto;flex:1;line-height:1.5;color:#24424e}
+.aptus-config-section{border:1px solid #dce6e9;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#fff}
+.aptus-config-section:last-child{margin-bottom:0}
+.aptus-config-section h3{margin:0 0 12px;font-size:16px;color:#173848}
+.aptus-config-help{font-size:11px;color:#586c76;line-height:1.5;margin:6px 0}
+.aptus-assets-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.aptus-asset{min-width:0}
+.aptus-asset .fm-prev{height:58px;min-height:0;margin:4px 0;max-width:150px}
+.aptus-asset .fm-prev img{max-height:48px!important}
+.aptus-asset button{font-size:11px;padding:6px 9px}
+.aptus-asset-help{font-size:11px;color:#526c78;margin-top:5px}
+.aptus-asset-help summary{cursor:pointer;text-decoration:underline}
+.aptus-signature-row{display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:center}
+.aptus-signature-row>p{font-size:12px;color:#526c78}
+#aptusConfigColors{display:grid;grid-template-columns:minmax(160px,1fr) minmax(190px,1fr);gap:8px 18px;align-items:center}
+.aptus-pref-field{display:flex;flex-direction:column;gap:5px;margin:8px 0;font-size:12px;font-weight:600}
+.aptus-pref-field textarea,.aptus-pref-field input,.aptus-pref-field select{width:100%;box-sizing:border-box;font:inherit;font-weight:400;line-height:1.5;padding:8px 10px;border:1px solid #b9cbd2;background:#fff;color:#203d49;border-radius:6px}
+.aptus-pref-field textarea{resize:vertical}
+.aptus-custom-colors{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aptus-custom-colors input[type=color]{height:34px;padding:3px;cursor:pointer}
+.aptus-theme-preview{grid-column:2;grid-row:1 / span 2;padding:16px;border-radius:7px;min-height:56px;display:flex;flex-direction:column;gap:6px}
+.aptus-theme-preview strong{font-size:15px}
+.aptus-theme-preview span{font-size:11px}
+.aptus-appearance-warning{grid-column:1 / -1;font-size:11px;line-height:1.5;margin:3px 0;color:#526c78}
+.aptus-appearance-warning.aptus-warning-active{background:#fff2db;color:#663b00;border-left:3px solid #b67815;padding:10px 12px;font-size:13px;font-weight:600}
+.aptus-pref-switch{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:13px;font-weight:600}
+.aptus-pref-editors{margin-top:4px}
+.aptus-pref-editors>summary{font-size:12px;color:#0b6974;cursor:pointer;padding:7px 0}
+.aptus-config-footer{flex:0 0 auto;position:sticky;bottom:0;z-index:2;background:#f6fafb;border-top:1px solid #dce6e9;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.aptus-pref-save{background:#0c727a;color:#fff;white-space:nowrap}
+.aptus-pref-status{font-size:12px;color:#365966;line-height:1.4;margin:0;flex:1;min-width:0}
+.aptus-custom-colors[hidden],.aptus-quickfill[hidden],.aptus-denies[hidden]{display:none!important}
+.aptus-quickfill{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;font-size:11px;color:#516a76}
+.aptus-denies{align-self:flex-start;margin-top:4px}
+#firmaModal .modal{max-width:530px}
+#firmaModal .aptus-sign-link{border:0;padding:0;background:none;color:#0b6974;text-decoration:underline;cursor:pointer;font:inherit}
+.aptus-preferences-body :focus-visible,.aptus-config-footer button:focus-visible,.aptus-quickfill button:focus-visible,.aptus-denies:focus-visible,#firmaModal :focus-visible{outline:3px solid #b75b10;outline-offset:2px}
+@media(max-width:600px){.aptus-assets-row,.aptus-signature-row,#aptusConfigColors{grid-template-columns:1fr}.aptus-theme-preview{grid-column:1;grid-row:auto}.aptus-config-footer{padding:10px;gap:8px}.aptus-preferences-body{padding:12px}}
+@media print{.aptus-quickfill,.aptus-denies,#aptusPreferencesModal,#aptusSignButton{display:none!important}}

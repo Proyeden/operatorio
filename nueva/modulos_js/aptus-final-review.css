@@ -1,0 +1,28 @@
+/* P1468-A.5: confirmacion visible y distribucion del informe. */
+.aptus-pref-status.aptus-save-success{padding:10px 12px;border:1px solid #9bc8b7;border-radius:8px;background:#eaf7f0;color:#17563e;font-size:14px;font-weight:600}
+.aptus-pref-status.aptus-save-error{padding:10px 12px;border:1px solid #ddb6aa;border-radius:8px;background:#fff1ec;color:#843a28;font-size:14px}
+#aptusConfigSave.aptus-saved{background:#175f4c!important;color:#fff!important}
+.aptus-table-repeat-title{display:none}
+@media print{
+  #aptusHttpsTestNotice{display:none!important}
+  #note table{break-inside:auto!important;page-break-inside:auto!important}
+  #note thead{display:table-header-group!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #note tbody{break-inside:auto!important;page-break-inside:auto!important}
+  #note tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  #note .aptus-table-repeat-title{display:table-row!important}
+  #note .aptus-table-repeat-title>th{padding:0 0 5px!important;background:transparent!important;border:0!important;text-align:left!important;width:auto!important;max-width:none!important}
+  #note .aptus-table-repeat-title h2{margin:6px 0 0!important}
+  #note .aptus-table-repeat-title .dm-sub{margin:4px 0!important}
+  #note .aptus-print-title-source{display:none!important}
+  #note h2,#note h2+.muted,#note .dm-sub{break-after:avoid!important;page-break-after:avoid!important}
+  #note h2+.muted+.algo{break-before:avoid!important;page-break-before:avoid!important}
+  #note .dm-correction-print-block{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+
+/* P1468-A.6: titulo de insulina legible en cualquier paleta. */
+@media print{
+  #note table thead .aptus-table-repeat-title>th{background:#fff!important;color:#0a5157!important}
+  #note table thead .aptus-table-repeat-title .dm-sub{color:#0a5157!important;background:#e6f3f3!important;padding:7px 10px!important;border-bottom:0!important;border-left:3px solid #0e7c85!important}
+  #note table thead .aptus-table-repeat-title .dm-sub::before{color:inherit!important}
+  #note .sign{margin-top:12px!important;break-inside:avoid!important;page-break-inside:avoid!important}
+}

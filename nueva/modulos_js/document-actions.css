@@ -1,0 +1,10 @@
+/* Estructura y comportamiento visual del desplegable. Apariencia común: aptus-ui.css. */
+.aptus-document-actions{position:relative}
+.aptus-document-actions>summary{display:flex;align-items:center;list-style:none;white-space:nowrap;user-select:none}
+.aptus-document-actions>summary::-webkit-details-marker{display:none}
+.aptus-document-actions>summary .aptus-doc-chevron{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aptus-document-actions[open]>summary .aptus-doc-chevron{transform:rotate(180deg)}
+.aptus-document-options{position:absolute;right:0;top:calc(100% + 8px);min-width:245px;z-index:90}
+.aptus-document-options button{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;cursor:pointer}
+.aptus-document-options button:disabled{cursor:default}
+@media print{.aptus-document-actions,#aptusOutputControls{display:none!important}}

@@ -1,0 +1,44 @@
+/* P1457-A.2: planes y medios visibles; estilos limitados a Pagos. */
+#paywallModal .aptus-page-card{max-width:900px}
+#paywallModal .aptus-page-card>.modal-head{padding:20px 26px}
+#paywallModal .aptus-page-card>.modal-head span{font-size:17px}
+#paywallModal .aptus-page-card>div:nth-child(2){padding:24px 28px 22px!important}
+#paywallModal #paywallIntro:empty{display:none}
+.aptus-payments{color:var(--ink,#183748)}
+.aptus-payments [hidden]{display:none!important}
+.aptus-payment-lead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.aptus-test-badge{background:#fff3db;border:1px solid #f1d6a2;color:#7a5417;border-radius:5px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.aptus-payment-promise{color:#536c78;font-size:12px}
+.aptus-payment-step{padding:0;border:0;min-width:0;margin:0 0 24px}
+.aptus-payment-step legend{font-size:15px;font-weight:700;color:#153b4a;margin:0 0 12px;padding:0}
+.aptus-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aptus-plan-card{position:relative;border:1px solid #d6e2e7;background:#fff;border-radius:12px;padding:17px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-align:left;cursor:pointer;color:#17394a;font:inherit;min-width:0}
+.aptus-plan-card:hover{border-color:#6aaeb2;background:#f9fdfd}
+.aptus-plan-card[aria-checked="true"]{border:2px solid #0e7c85;padding:16px 19px;background:#f2fbfa;box-shadow:0 0 0 2px #0e7c850c}
+.aptus-plan-card[aria-checked="true"]:after{content:'✓';position:absolute;right:11px;top:9px;background:#0e7c85;color:white;border-radius:50%;width:16px;height:16px;text-align:center;font-size:11px;line-height:16px}
+.aptus-plan-card:disabled{cursor:default;opacity:.78}
+.aptus-plan-name{font-size:15px;font-weight:700;grid-column:1}
+.aptus-plan-price{grid-column:2;grid-row:1 / span 3;display:flex;align-items:baseline;gap:4px;padding-right:12px}
+.aptus-plan-price small{font-size:11px;font-weight:600;color:#5c7380}
+.aptus-plan-price strong{font-size:30px;line-height:1.2;letter-spacing:-.04em;font-weight:750}
+.aptus-plan-duration{font-size:12px;grid-column:1;color:#526f7c}
+.aptus-plan-once{font-size:11px;grid-column:1;color:#6c828b}
+.aptus-plan-summary{font-size:12px;font-weight:600;margin:12px 0 4px;color:#375965}
+.aptus-payment-note{color:#697f89;font-size:11px;line-height:1.6;margin:5px 0 0}
+.aptus-method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.aptus-method-card{border:1px solid #dce6ea;border-radius:12px;padding:19px 20px 16px;background:#fff;min-width:0;display:flex;flex-direction:column}
+.aptus-method-card h3{font-size:14px;font-weight:700;color:#17394a;margin:0 0 5px}
+.aptus-method-card .aptus-paypal-title{font-size:20px;font-style:italic;color:#003087;letter-spacing:-.04em;margin-top:-3px}
+.aptus-method-description{font-size:11px;color:#647d89;margin:0 0 17px;min-height:16px}
+.aptus-card-pay{width:100%;height:45px;border-radius:5px;font-size:14px;font-weight:700;margin:0}
+.aptus-card-pay:disabled{opacity:.5;cursor:default}
+.aptus-paypal-slot{min-height:45px;position:relative;z-index:1}
+.aptus-method-status{font-size:10px;line-height:1.5;color:#73858d;margin:6px 0 0;font-style:normal;min-height:15px}
+.aptus-payment-message{background:#eef7f8;border:1px solid #cce2e5;border-radius:9px;padding:12px 14px;color:#285762;font-size:12px;line-height:1.6;margin:0 0 16px}
+.aptus-payment-details{font-size:11px;color:#647c89;line-height:1.6;margin:0 0 4px}
+.aptus-payment-details summary{cursor:pointer;width:fit-content}
+.aptus-payment-details p{margin:7px 0 0;max-width:620px}
+.aptus-payment-check{display:flex;justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #e3ebee;padding-top:16px;margin-top:19px;font-size:11px;color:#73858d}
+.aptus-payment-check button{font-size:11px;padding:7px 10px;box-shadow:none}
+.aptus-plan-card:focus-visible,.aptus-payment-details summary:focus-visible{outline:3px solid #eeb77b;outline-offset:3px}
+@media(max-width:1050px){.aptus-plan-card{padding:16px 13px}.aptus-plan-card[aria-checked="true"]{padding:15px 12px}.aptus-plan-price strong{font-size:26px}.aptus-plan-name{font-size:14px}}

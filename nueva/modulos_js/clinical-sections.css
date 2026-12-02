@@ -1,0 +1,54 @@
+/* P1458-A.2: controles clínicos originales conservados dentro de secciones. */
+.aptus-card-content[hidden]{display:none!important}
+#formPane .card>h2{padding:0}
+.aptus-section-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:12px 14px;cursor:pointer;line-height:1.45}
+.aptus-section-toggle::before{content:'›';font-size:21px;flex:0 0 12px;transform:rotate(0deg)}
+.aptus-section-toggle[aria-expanded=true]::before{transform:rotate(90deg)}
+.aptus-section-title{flex:1}
+.aptus-section-status{font-size:11px;font-weight:500;max-width:55%;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}
+.aptus-section-status.aptus-section-pending{color:#5a3300;background:#fff3cd;border:1px solid #e5bf68;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:700}
+.aptus-section-pending::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#8a3d10;margin-right:5px}
+.aptus-section-toggle[data-current=true]{box-shadow:inset 3px 0 #0e7c85}
+.aptus-section-toggle:focus-visible,.aptus-section-index select:focus-visible,.aptus-scale-missing button:focus-visible,.score-head:focus-visible{outline:3px solid #b75b10;outline-offset:-3px}
+.aptus-section-index{position:sticky;top:0;z-index:12;background:#edf5f6;border:1px solid #b7d0d5;border-radius:8px;padding:9px 10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;box-shadow:0 2px 4px #12324a14}
+.aptus-section-index label{display:flex;align-items:center;gap:8px;width:100%;font-size:12px;font-weight:700;color:#12324a}
+.aptus-section-index select{flex:1;min-width:0;max-width:100%;padding:7px 5px;background:#fff;border:1px solid #9abec6;border-radius:5px;color:#12324a;font:inherit}
+.aptus-section-overview{font-size:11px;color:#713b14}
+#formPane>.card{scroll-margin-top:calc(var(--aptus-top,100px) + 100px)}
+.aptus-scale-advice{font-size:12px;line-height:1.6;color:#244554;padding:10px 14px;margin:0;background:#eef6f7}
+.aptus-scale-missing{padding:7px 10px;background:#fff4ed;color:#8a2920;font-size:11px;line-height:1.6}
+.aptus-scale-missing[hidden],.aptus-scale-selection[hidden]{display:none}
+.aptus-scale-missing button{font:inherit;color:inherit;border:0;background:transparent;text-decoration:underline;padding:3px 5px;cursor:pointer}
+.aptus-scale-selection{font-size:11px;line-height:1.5;padding:6px 10px;margin:0;background:#f1f7f7;color:#254854}
+.aptus-auto-pending{background:#fff4ed}
+.aptus-scale-level{font-size:10px;border:1px solid currentColor;padding:2px 5px;border-radius:5px;white-space:normal}
+.aptus-scale-level.r-na{color:#654d3c;background:#f5f2ef}
+.aptus-scale-level.r-bajo{color:#236343;background:#edf7f0}
+.aptus-scale-level.r-medio{color:#875408;background:#fff5df}
+.aptus-scale-level.r-alto{color:#9d2b2b;background:#fff0ef}
+#scoresBox .score-meta{flex-wrap:wrap;justify-content:flex-end}
+@media(min-width:901px){
+ #aptusClinical .form-pane{max-height:calc(100dvh - var(--aptus-top,110px))}
+ #aptusClinical .preview-pane{top:var(--aptus-top,110px);height:calc(100dvh - var(--aptus-top,110px))}
+}
+@media print{.aptus-section-index,.aptus-scale-advice,.aptus-scale-selection{display:none!important}}
+
+/* Cada escala es un bloque abierto dentro de la sección Escalas. */
+#scoresBox .score-body,#scoresBox .score.collapsed .score-body{display:block}
+#scoresBox .score-head{cursor:default}
+#scoresBox .chev{display:none}
+
+/* P1458-A.2C: encabezados claros y estado secundario sin etiquetas. */
+#formPane>.card{border:1px solid #dce6e9;border-radius:10px;box-shadow:none}
+#formPane>.card:hover{box-shadow:none;transform:none}
+#formPane>.card>h2{display:block;background:#fff;color:#173848;text-transform:none;letter-spacing:0}
+#formPane>.card>h2::before{display:none}
+#formPane .aptus-section-toggle{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:4px 12px;padding:14px 16px}
+#formPane .aptus-section-toggle::before{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:center;color:#55747d;font-size:22px}
+#formPane .aptus-section-title{grid-column:1;grid-row:1;font-size:14px;font-weight:650;line-height:1.4}
+#formPane .aptus-section-status{grid-column:1;grid-row:2;max-width:none;color:#5b6d75;font-size:12px;font-weight:400;line-height:1.5;text-align:left}
+#formPane .aptus-section-status.aptus-section-pending{color:#805000;background:transparent;border:0;border-radius:0;padding:0;font-size:12px;font-weight:500}
+#formPane .aptus-section-pending::before{display:none}
+#formPane .aptus-section-toggle:hover{background:#f5f9fa}
+#formPane .aptus-section-toggle[data-current=true]{box-shadow:none}
+#formPane .aptus-section-toggle[data-current=true] .aptus-section-title{color:#0b6d75}

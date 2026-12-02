@@ -1,0 +1,8 @@
+#aptusPrintDenied{display:none}
+#aptusExpiredNotice{margin:12px 18px;padding:12px 16px;border:1px solid #ddb581;border-radius:8px;background:#fff5e5;color:#67431c;font:14px/1.5 Arial,sans-serif}
+#aptusExpiredNotice[hidden]{display:none}
+@media print{
+ body:not(.aptus-print-authorized)>*{display:none!important}
+ body:not(.aptus-print-authorized)>#aptusPrintDenied{display:block!important;padding:25px;color:#17324d!important;font:16px/1.6 Arial,sans-serif;background:#fff!important}
+ body.aptus-print-authorized>#aptusPrintDenied,#aptusExpiredNotice{display:none!important}
+}

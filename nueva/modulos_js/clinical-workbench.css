@@ -1,0 +1,33 @@
+/* P1458-A.1: marco y controles. No se alteran el informe ni sus estilos. */
+header.topbar{background:#12324a;flex-wrap:wrap;position:sticky;top:0;z-index:70}
+header.topbar .actions{flex-wrap:wrap}
+header.topbar #btnQuickSave{display:inline-flex;align-items:center;padding:9px 16px;background:#fff;color:#12324a;border:1px solid #c4dce1;font-weight:700;cursor:pointer}
+header.topbar #btnQuickSave:disabled{opacity:.65;cursor:wait}
+header.topbar .btn-pdf{background:#b94c08;color:white;border:1px solid #b94c08}
+#aptusWorkbench{flex-basis:100%;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;border-top:1px solid #ffffff38;padding:7px 0 0;color:#fff;font-size:12px}
+#aptusWorkbench[hidden]{display:none}
+#aptusCurrentPatient{font-weight:700;overflow-wrap:anywhere;max-width:50%}
+#aptusDraftStatus{font-size:11px;color:#d6e7eb}
+#aptusBackupStatus{margin-left:auto;font:inherit;border:0;background:transparent;color:#e0f1f4;text-decoration:underline;cursor:pointer;padding:4px}
+#aptusWorkbench .aptus-warning{color:#ffe2a7;font-weight:700}
+#aptusWorkbench button:focus-visible,#btnQuickSave:focus-visible{outline:3px solid #eeb77b;outline-offset:3px}
+.aptus-sidebar-inner{padding:10px 8px;min-width:0;width:100%;box-sizing:border-box;overflow:hidden;min-height:0}
+.aptus-sidebar-inner>nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.aptus-sidebar-footer{flex:0 0 auto;margin-top:auto;padding-top:8px;background:#12324a}
+#aptusSidebar button,#aptusSidebar .aptus-account-group>summary{display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 12px;box-sizing:border-box;font-size:13px}
+#aptusSidebar .aptus-account-submenu .aptus-nav-secondary{font-size:12px;color:#edf6f8;padding:8px 4px}
+.aptus-nav-icon{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aptus-nav-label{flex:1;min-width:0}
+#aptusCuentaGrupo>summary>.aptus-nav-label{display:flex;align-items:center;justify-content:space-between}
+#aptusSidebarIdentity{color:#e0eef2;font-size:11px;line-height:1.6;overflow-wrap:anywhere;padding:7px 10px}
+@media(min-width:801px){
+ #aptusSidebar{width:64px;flex-basis:64px}
+ #aptusShell:not(.aptus-menu-open) #aptusSidebar .aptus-nav-label,
+ #aptusShell:not(.aptus-menu-open) #aptusCuentaGrupo .aptus-account-submenu,
+ #aptusShell:not(.aptus-menu-open) #aptusSidebarIdentity,
+ #aptusShell:not(.aptus-menu-open) #aptusAdminSlot{display:none}
+ #aptusShell:not(.aptus-menu-open) #aptusSidebar button,#aptusShell:not(.aptus-menu-open) #aptusSidebar summary{justify-content:center;padding:9px 0}
+ #aptusShell.aptus-menu-open #aptusSidebar{width:232px;flex-basis:232px}
+}
+@media(max-width:800px){#aptusCurrentPatient{max-width:100%}#aptusBackupStatus{margin-left:0}}
+@media print{#aptusWorkbench,#btnQuickSave{display:none!important}}
