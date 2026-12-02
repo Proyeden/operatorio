@@ -616,7 +616,7 @@
 <link rel="stylesheet" href="modulos_js/clinical-workbench.css?v=P1458A1">
 <script>
 /* ===== PARCHE PERSONAL APTUS: acceso total, sin backend/pagos/contrato ===== */
-window.AptusTrialClient={consultarEstadoPrueba:async function(){return {autorizado:true,modalidad:"pagado"};}};
+window.AptusTrialClient={consultarEstadoPrueba:async function(){var a=Date.now();var f=a+3153600000000;return {autorizado:true,modalidad:"pagado",activa:true,ahoraMs:a,venceEnMs:f,venceEn:new Date(f).toISOString()};}};
 window.AptusContrato={asegurar:async function(){return true;},estado:async function(){return {aceptado:true};},aceptar:async function(){return true;}};
 window.AptusPaymentMethods={iniciar:function(){return {pendiente:function(){return false;},consultar:async function(){return {cancelado:true,verificado:false};},montar:function(){},desmontar:function(){}};}};
 window.AptusPaymentStatus={leerObjetivo:function(){return null;},guardarObjetivo:function(){},borrarObjetivo:function(){},crearVerificador:function(){return {verificar:async function(){return {cancelado:true,verificado:false};}};}};
