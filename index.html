@@ -8010,20 +8010,27 @@ registrarIdentidadProfesionalUI=async function(){
 async function aptusPullPacientesNube(){
   try{
     if(!FB||!FB.user||!FB.db) return;
-    var snap=await FB.db.collection("usuarios").doc(FB.user.uid).collection("pacientes").get();
-    if(!snap||snap.empty) return;
+    var col=FB.db.collection("usuarios").doc(FB.user.uid).collection("pacientes");
+    var snap=await col.get();
+    var cloudById={}; snap.forEach(function(d){var r=d.data(); if(r&&r.id) cloudById[r.id]=r;});
     var lib=[]; try{ lib=getLibrary()||[]; }catch(_e){ lib=[]; }
     var byId={}; lib.forEach(function(r){ if(r&&r.id) byId[r.id]=r; });
     var cambios=false;
-    snap.forEach(function(doc){
-      var rec=doc.data(); if(!rec||!rec.id) return;
-      var loc=byId[rec.id];
-      if(!loc || (rec.savedAt && (!loc.savedAt || rec.savedAt>=loc.savedAt))){ byId[rec.id]=rec; cambios=true; }
+    Object.keys(cloudById).forEach(function(id){
+      var cl=cloudById[id], loc=byId[id];
+      if(!loc || (cl.savedAt && (!loc.savedAt || cl.savedAt>loc.savedAt))){ byId[id]=cl; cambios=true; }
     });
     if(cambios){
       var merged=Object.keys(byId).map(function(k){return byId[k];});
       try{ setLibrary(merged); }catch(_e){}
       try{ if(typeof render==="function") render(); }catch(_e){}
+    }
+    var paraSubir=Object.keys(byId).filter(function(id){
+      var loc=byId[id], cl=cloudById[id];
+      return !cl || (loc.savedAt && (!cl.savedAt || loc.savedAt>cl.savedAt));
+    });
+    for(var i=0;i<paraSubir.length;i++){
+      try{ await col.doc(byId[paraSubir[i]].id).set(byId[paraSubir[i]]); }catch(_e){ console.warn("sync subir uno:",_e); }
     }
   }catch(e){ console.warn("sync pull:",e); }
 }
