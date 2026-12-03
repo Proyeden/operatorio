@@ -656,6 +656,7 @@ window.AptusTour=window.AptusTour||{iniciar:function(){},abrir:function(){}};
   .note .ref{font-size:8.5pt!important;color:#475569!important;line-height:1.45!important;text-align:left!important}
   @page{
     @bottom-left{content:"APTUS PreOP";font-family:Arial,sans-serif;font-size:8pt;color:#475569;vertical-align:middle}
+    @bottom-center{content:"aptuspreop.com";font-family:Arial,sans-serif;font-size:8pt;color:#006b75;vertical-align:middle}
     @bottom-right{content:"Página " counter(page) " de " counter(pages);font-family:Arial,sans-serif;font-size:8pt;color:#475569;vertical-align:middle}
   }
 }
@@ -4777,7 +4778,7 @@ function render(){
   </div>`;
 
   document.getElementById("note").innerHTML=note;
-  document.getElementById("note").insertAdjacentHTML("beforeend","<div class='aptus-ref-marca' style='margin-top:10px;padding-top:7px;border-top:1px solid #e5e5e5;display:flex;align-items:center;gap:7px;font-size:9px;color:#666'><img src='assets/logo-aptuspreop.png' alt='aptuspreop.com' style='height:15px;width:auto'><span>Informe generado con <strong>aptuspreop.com</strong></span></div>");
+  document.getElementById("note").insertAdjacentHTML("beforeend","<div class='aptus-ref-marca' style='margin-top:20px;padding-top:18px;border-top:1px solid #e5e5e5;display:flex;flex-direction:column;align-items:center;gap:9px;break-inside:avoid;page-break-inside:avoid'><img src='assets/logo-aptuspreop.png' alt='aptuspreop.com' style='height:48px;width:auto'><span style='font-size:12px;color:#555'>Informe generado con <strong style='color:#006b75;font-size:13.5px;letter-spacing:.3px'>aptuspreop.com</strong></span></div>");
   aptusPrepararEncabezadosTablas(document.getElementById("note"));
   autosave();
   window.APTUS_SECTIONS?.actualizar();
