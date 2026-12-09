@@ -7520,7 +7520,7 @@ async function syncNow(){
 function setSyncInfo(txt){const el=document.getElementById("syncInfo");if(el)el.textContent=txt;}
 
 // Los datos de pacientes se guardan SOLO en este dispositivo (no en la nube).
-async function pushPaciente(rec){ setStatus("Guardado ✓"); if(!FB||!FB.user||!FB.db||!rec||!rec.id){return false;} try{ await FB.db.collection("usuarios").doc(FB.user.uid).collection("pacientes").doc(rec.id).set(rec); setStatus("Guardado y sincronizado ✓"); return true; }catch(e){ console.warn("sync subir:",e); setStatus("Guardado local; no se pudo subir a la nube"); return false; } }
+async function pushPaciente(rec){ setStatus("Guardado ✓"); if(!FB||!FB.user||!FB.db||!rec||!rec.id){return false;} try{ await FB.db.collection("usuarios").doc(FB.user.uid).collection("pacientes").doc(rec.id).set(JSON.parse(JSON.stringify(rec))); setStatus("Guardado y sincronizado ✓"); return true; }catch(e){ console.warn("sync subir:",e); setStatus("Guardado local; no se pudo subir a la nube"); return false; } }
 async function deletePacienteRemoto(id){ if(!FB||!FB.user||!FB.db||!id) return; try{ await FB.db.collection("usuarios").doc(FB.user.uid).collection("pacientes").doc(id).delete(); }catch(e){ console.warn("sync borrar:",e); } }
 
 let APTUS_IDENTITY_CONTEXT = null;
@@ -8031,7 +8031,7 @@ async function aptusPullPacientesNube(){
       return !cl || (loc.savedAt && (!cl.savedAt || loc.savedAt>cl.savedAt));
     });
     for(var i=0;i<paraSubir.length;i++){
-      try{ await col.doc(byId[paraSubir[i]].id).set(byId[paraSubir[i]]); }catch(_e){ console.warn("sync subir uno:",_e); }
+      try{ await col.doc(byId[paraSubir[i]].id).set(JSON.parse(JSON.stringify(byId[paraSubir[i]]))); }catch(_e){ console.warn("sync subir uno:",_e); }
     }
   }catch(e){ console.warn("sync pull:",e); }
 }
