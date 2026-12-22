@@ -4639,16 +4639,35 @@ function render(){
       find("Inicio de profilaxis farmacológica:"),
       find("Anestesia neuroaxial:")
     ].filter(Boolean);
-    const resumenOpc=opciones.map(t=>t.replace(/^•\s*/,"").split(":")[0].trim());
+    // El resumen corta el texto completo de cada opción: conservar aquí su restricción principal.
+    const crclOpc=crclCockcroftGault(), pesoOpc=pesoKg();
+    const restriccion=n=>{
+      if(/^Fondaparinux/.test(n)){
+        const m=[];
+        if(crclOpc!==null&&crclOpc<30)m.push("CrCl <30 mL/min");
+        if(pesoOpc!==null&&pesoOpc<50)m.push("peso <50 kg");
+        if(m.length)return " — CONTRAINDICADO en este paciente ("+m.join(" y ")+")";
+        const f=[];
+        if(crclOpc===null)f.push("CrCl ≥30 mL/min");
+        if(pesoOpc===null)f.push("peso ≥50 kg");
+        return f.length?" (requiere confirmar "+f.join(" y ")+")":"";
+      }
+      if(/^Enoxaparina/.test(n))return crclOpc===null?" (validar CrCl)":(crclOpc<30?" (CrCl <30 mL/min: ajustar dosis o usar alternativa)":"");
+      if(/^(Apixab|Rivaroxab|Dabigatr)/.test(n))return " (verificar indicación y función renal)";
+      return "";
+    };
+    const resumenTodo=opciones.map(t=>{const n=t.replace(/^•\s*/,"").split(":")[0].trim();return n+restriccion(n);});
+    const resumenOpc=resumenTodo.filter(t=>!t.includes("CONTRAINDICADO"));
+    const contraOpc=resumenTodo.filter(t=>t.includes("CONTRAINDICADO"));
     const esquemaHtml = sel.length
       ? `<div class="recs">${sel.map(x=>`<div class="ri">${esc(x)}</div>`).join("")}</div>`
-      : `<div class="muted">Pendiente de selección por el médico. Opciones habituales: ${esc(resumenOpc.join("; "))}.</div>`;
+      : `<div class="muted">Pendiente de selección por el médico. Opciones habituales: ${esc(resumenOpc.join("; "))}.</div>`+(contraOpc.length?`<div class="muted"><b>${esc(contraOpc.join("; "))}.</b></div>`:"");
     const sub=(t,html)=>html?`<div class="arr-sub">${t}</div>${html}`:"";
     const linea=x=>`<div class="recs"><div class="ri">${esc(x)}</div></div>`;
     return `<h2>Tromboprofilaxis farmacológica</h2>
-    <div class="muted" style="margin-bottom:5px">Caprini ${scoreDisplay("Caprini")} → riesgo ${nivel}. Conducta sugerida: ${conducta}. La indicación y el fármaco finales corresponden al equipo quirúrgico (ASH 2022; CHEST 2022).</div>
+    <div class="muted" style="margin-bottom:5px">Caprini ${scoreDisplay("Caprini")} → riesgo ${nivel}. Conducta sugerida: ${conducta}. La indicación y el fármaco finales corresponden al equipo quirúrgico, según procedimiento, riesgo hemorrágico y contraindicaciones (niveles de Caprini: CHEST 2012; prevención en cirugía: ASH 2022, Latinoamérica).</div>
     ${sub("Esquema farmacológico",esquemaHtml)}
-    ${dur?sub("Duración",linea(dur)):""}
+    ${dur?sub("Duración",linea(dur.replace(/^Duración:\s*/,"").replace(/^./,c=>c.toUpperCase()))):""}
     ${mec?sub("Profilaxis mecánica",linea(mec)):""}
     ${cond.length?sub("Condiciones a validar",`<div class="recs">${cond.map(x=>`<div class="ri">${esc(x)}</div>`).join("")}</div>`):""}`;})()}
 
@@ -4829,7 +4848,7 @@ function render(){
     ${cl.nombre?`<div class="sm">${esc(cl.nombre)}</div>`:""}
     <div class="sm" style="font-size:9.5px">${esc([cl.direccion,cl.telefono,cl.email].filter(Boolean).join(" · "))}</div>
   </div>
-  <div class="ref">Escalas y conductas orientadas por: «2024 AHA/ACC Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery» (Circulation. 2024;150:e351–e442); Douketis JD et al., «Perioperative Management of Antithrombotic Therapy: An American College of Chest Physicians Clinical Practice Guideline» (Chest. 2022;162:e207–e243); guías ASH y sociedades latinoamericanas para prevención de tromboembolismo venoso (Blood Adv. 2022;6:3636–3649); Rüggeberg A et al., «Peri-operative fasting in adults: an international, multidisciplinary consensus statement» (Anaesthesia. 2026;81:840–851). American Diabetes Association, «Diabetes Care in the Hospital: Standards of Care in Diabetes—2026» (Diabetes Care. 2026;49(Suppl.1):S339–S355); Umpierrez GE et al., ensayo RABBIT 2 Surgery sobre esquema basal-bolo vs. escala móvil en cirugía general (Diabetes Care. 2011;34:256–261); Centre for Perioperative Care, «Guideline for Perioperative Care for People with Diabetes Mellitus» (CPOC 2022); Kang DY et al., ensayo ASSURE-DES sobre aspirina en portadores de stent (J Am Coll Cardiol. 2024;84:2380–2389); guías de manejo antitrombótico en cirugía oftalmológica (American Academy of Ophthalmology / CHEST 2022); y para arritmias, «2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation» (Circulation. 2024;149:e1–e156) y el capítulo de arritmias y dispositivos de la guía perioperatoria AHA/ACC 2024. Para enfermedad renal: KDIGO 2024 y el consenso ADQI/POQI de lesión renal aguda postoperatoria (Nat Rev Nephrol. 2021); para neumopatías: guía ACP de reducción de complicaciones pulmonares (Ann Intern Med. 2006) y escala ARISCAT; para vías urinarias: IDSA 2019 sobre bacteriuria asintomática y Schein et al. sobre pruebas de rutina en catarata (NEJM. 2000;342:168); para hepatopatía: Johnson KM, «Perioperative Risk in Patients With Cirrhosis» (Gastroenterol Hepatol. 2024) y score VOCAL-Penn (Hepatology. 2021); para agonistas GLP-1: guía multisociedad perioperatoria (Clin Gastroenterol Hepatol. 2024); para esteroides de estrés: Woodcock et al., manejo de glucocorticoides en insuficiencia suprarrenal (Anaesthesia. 2020;75:654); para anemia: consenso internacional de anemia y ferropenia perioperatoria (Anaesthesia. 2017;72:233) y CPOC 2022. Documento de apoyo a la decisión clínica; no reemplaza el juicio médico.</div>
+  <div class="ref">Escalas y conductas orientadas por: «2024 AHA/ACC Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery» (Circulation. 2024;150:e351–e442); Douketis JD et al., «Perioperative Management of Antithrombotic Therapy: An American College of Chest Physicians Clinical Practice Guideline» (Chest. 2022;162:e207–e243); guías ASH y sociedades latinoamericanas para prevención de tromboembolismo venoso (Blood Adv. 2022;6:3636–3649); Gould MK et al., «Prevention of VTE in Nonorthopedic Surgical Patients» (Chest. 2012;141(2 Suppl):e227S–e277S), para los niveles de riesgo de Caprini; Rüggeberg A et al., «Peri-operative fasting in adults: an international, multidisciplinary consensus statement» (Anaesthesia. 2026;81:840–851). American Diabetes Association, «Diabetes Care in the Hospital: Standards of Care in Diabetes—2026» (Diabetes Care. 2026;49(Suppl.1):S339–S355); Umpierrez GE et al., ensayo RABBIT 2 Surgery sobre esquema basal-bolo vs. escala móvil en cirugía general (Diabetes Care. 2011;34:256–261); Centre for Perioperative Care, «Guideline for Perioperative Care for People with Diabetes Mellitus» (CPOC 2022); Kang DY et al., ensayo ASSURE-DES sobre aspirina en portadores de stent (J Am Coll Cardiol. 2024;84:2380–2389); guías de manejo antitrombótico en cirugía oftalmológica (American Academy of Ophthalmology / CHEST 2022); y para arritmias, «2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation» (Circulation. 2024;149:e1–e156) y el capítulo de arritmias y dispositivos de la guía perioperatoria AHA/ACC 2024. Para enfermedad renal: KDIGO 2024 y el consenso ADQI/POQI de lesión renal aguda postoperatoria (Nat Rev Nephrol. 2021); para neumopatías: guía ACP de reducción de complicaciones pulmonares (Ann Intern Med. 2006) y escala ARISCAT; para vías urinarias: IDSA 2019 sobre bacteriuria asintomática y Schein et al. sobre pruebas de rutina en catarata (NEJM. 2000;342:168); para hepatopatía: Johnson KM, «Perioperative Risk in Patients With Cirrhosis» (Gastroenterol Hepatol. 2024) y score VOCAL-Penn (Hepatology. 2021); para agonistas GLP-1: guía multisociedad perioperatoria (Clin Gastroenterol Hepatol. 2024); para esteroides de estrés: Woodcock et al., manejo de glucocorticoides en insuficiencia suprarrenal (Anaesthesia. 2020;75:654); para anemia: consenso internacional de anemia y ferropenia perioperatoria (Anaesthesia. 2017;72:233) y CPOC 2022. Documento de apoyo a la decisión clínica; no reemplaza el juicio médico.</div>
   </div>`;
 
   document.getElementById("note").innerHTML=note;
