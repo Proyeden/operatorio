@@ -1426,10 +1426,10 @@ header.topbar .actions #aptusLogout:focus-visible {
     <div class="card"><h2>Examen físico</h2><div class="card-body">
       <div class="grid3">
         <div class="field"><label>PA (mmHg)</label><input id="v_pa" oninput="render()"></div>
-        <div class="field"><label>FC (lpm)</label><input id="v_fc" oninput="render()"></div>
-        <div class="field"><label>FR (rpm)</label><input id="v_fr" oninput="render()"></div>
-        <div class="field"><label>Temp (°C)</label><input id="v_temp" oninput="render()"></div>
-        <div class="field"><label>SatO₂ (%)</label><input id="v_sat" oninput="render()"></div>
+        <div class="field"><label>FC (lpm)</label><input inputmode="decimal" id="v_fc" oninput="render()"></div>
+        <div class="field"><label>FR (rpm)</label><input inputmode="decimal" id="v_fr" oninput="render()"></div>
+        <div class="field"><label>Temp (°C)</label><input inputmode="decimal" id="v_temp" oninput="render()"></div>
+        <div class="field"><label>SatO₂ (%)</label><input inputmode="decimal" id="v_sat" oninput="render()"></div>
       </div>
       <div class="grid3">
         <div class="field"><label>Peso</label><input type="text" inputmode="decimal" id="peso" oninput="calc()"></div>
@@ -1479,34 +1479,34 @@ header.topbar .actions #aptusLogout:focus-visible {
       <div class="grid2" style="margin-top:6px">
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:4px">HEMATOLOGÍA</div>
-          <div class="field"><label>WBC (×10³/µL)</label><input id="l_wbc" oninput="render()"></div>
-          <div class="field"><label>Hemoglobina (g/dl)</label><input id="l_hb" oninput="calc()"></div>
-          <div class="field"><label>Hematocrito (%)</label><input id="l_hto" oninput="render()"></div>
-          <div class="field"><label>Plaquetas (×10³/µL)</label><input id="l_plt" oninput="render()"></div>
-          <div class="field"><label>Neutrófilos (%)</label><input id="l_neu" oninput="render()"></div>
+          <div class="field"><label>WBC (×10³/µL)</label><input inputmode="decimal" id="l_wbc" oninput="render()"></div>
+          <div class="field"><label>Hemoglobina (g/dl)</label><input inputmode="decimal" id="l_hb" oninput="calc()"></div>
+          <div class="field"><label>Hematocrito (%)</label><input inputmode="decimal" id="l_hto" oninput="render()"></div>
+          <div class="field"><label>Plaquetas (×10³/µL)</label><input inputmode="decimal" id="l_plt" oninput="render()"></div>
+          <div class="field"><label>Neutrófilos (%)</label><input inputmode="decimal" id="l_neu" oninput="render()"></div>
         </div>
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:4px">QUÍMICA</div>
-          <div class="field"><label>Creatinina (mg/dl)</label><input id="l_cr" oninput="calc()"></div>
-          <div class="field"><label>BUN (mg/dl)</label><input id="l_bun" oninput="render()"></div>
-          <div class="field"><label>Glucosa (mg/dl)</label><input id="l_glu" oninput="render()"></div>
-          <div class="field"><label>Sodio (mEq/l)</label><input id="l_na" oninput="calc()"></div>
-          <div class="field"><label>Potasio (mEq/l)</label><input id="l_k" oninput="render()"></div>
-          <div class="field"><label>Albúmina (g/dl)</label><input id="l_alb" oninput="calc()"></div>
-          <div class="field"><label>Bilirrubina total (mg/dl)</label><input id="l_bili" oninput="calc()"></div>
+          <div class="field"><label>Creatinina (mg/dl)</label><input inputmode="decimal" id="l_cr" oninput="calc()"></div>
+          <div class="field"><label>BUN (mg/dl)</label><input inputmode="decimal" id="l_bun" oninput="render()"></div>
+          <div class="field"><label>Glucosa (mg/dl)</label><input inputmode="decimal" id="l_glu" oninput="render()"></div>
+          <div class="field"><label>Sodio (mEq/l)</label><input inputmode="decimal" id="l_na" oninput="calc()"></div>
+          <div class="field"><label>Potasio (mEq/l)</label><input inputmode="decimal" id="l_k" oninput="render()"></div>
+          <div class="field"><label>Albúmina (g/dl)</label><input inputmode="decimal" id="l_alb" oninput="calc()"></div>
+          <div class="field"><label>Bilirrubina total (mg/dl)</label><input inputmode="decimal" id="l_bili" oninput="calc()"></div>
           <div class="field"><label>TFG (CKD-EPI, auto)</label><input id="l_tfg_disp" readonly style="background:#eef6f6;font-weight:700"></div>
         </div>
       </div>
       <div class="grid3" style="margin-top:6px">
-        <div class="field"><label>TP (seg)</label><input id="l_tp" oninput="calc()"></div>
-        <div class="field"><label>TPT (seg)</label><input id="l_tpt" oninput="calc()"></div>
-        <div class="field"><label>INR</label><input id="l_inr" oninput="calc()"></div>
+        <div class="field"><label>TP (seg)</label><input inputmode="decimal" id="l_tp" oninput="calc()"></div>
+        <div class="field"><label>TPT (seg)</label><input inputmode="decimal" id="l_tpt" oninput="calc()"></div>
+        <div class="field"><label>INR</label><input inputmode="decimal" id="l_inr" oninput="calc()"></div>
       </div>
       <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin:8px 0 4px">
         BIOMARCADORES CARDÍACOS <span style="font-weight:400;font-style:italic;color:var(--muted)">— opcionales; útiles en riesgo elevado (AHA/ACC 2024)</span></div>
       <div class="grid3">
-        <div class="field"><label>NT-proBNP (ng/L)</label><input id="l_ntprobnp" oninput="calc()"></div>
-        <div class="field"><label>BNP (ng/L)</label><input id="l_bnp" oninput="calc()"></div>
+        <div class="field"><label>NT-proBNP (ng/L)</label><input inputmode="decimal" id="l_ntprobnp" oninput="calc()"></div>
+        <div class="field"><label>BNP (ng/L)</label><input inputmode="decimal" id="l_bnp" oninput="calc()"></div>
         <div class="field"><label>Troponina</label><select id="l_tn" onchange="calc()">
           <option value="">—</option><option>Normal</option><option>Elevada (&gt;p99)</option></select></div>
       </div>
@@ -2515,7 +2515,53 @@ function editRec(cid){
 
 /* ================= HELPERS ================= */
 const val=id=>{const e=document.getElementById(id);return e?e.value.trim():"";};
-const num=id=>{const t=val(id);if(t==null||t==="")return null;const v=parseFloat(String(t).replace(",","."));return isNaN(v)?null:v;};
+const num=id=>{const t=val(id);if(t==null||t===""||fueraDeRango(id))return null;const v=parseFloat(String(t).replace(",","."));return isNaN(v)?null:v;};
+/* Plausibilidad (dic 2026): límites para detectar errores de digitación o de unidad.
+   NO son umbrales clínicos ni provienen de una guía. Fuera de rango = el valor no se interpreta. */
+const RANGO_PLAUSIBLE={
+  edad:[0,120,"edad","años"], peso:[0.3,400,"peso","kg"], talla:[25,250,"talla","cm"],
+  dyn_val:[1,100,"fuerza de prensión","kg"],
+  v_fc:[20,300,"frecuencia cardíaca","lpm"], v_fr:[4,80,"frecuencia respiratoria","rpm"],
+  v_temp:[25,45,"temperatura","°C"], v_sat:[40,100,"SatO₂","%"]
+};
+const PA_PLAUSIBLE={sis:[40,300],dia:[20,200]};
+function primerNumero(texto){
+  const m=String(texto||"").trim().match(/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)/);
+  return m?Number(m[0].replace(",",".")):null;
+}
+// Devuelve "" si el dato es plausible, está vacío o es texto libre que no se puede leer como número.
+function avisoPlausibilidad(id){
+  const texto=val(id); if(!texto)return "";
+  if(id==="v_pa"){
+    const m=texto.match(/^(\d+(?:[.,]\d+)?)\s*[\/\-]\s*(\d+(?:[.,]\d+)?)/);
+    const s=m?Number(m[1].replace(",",".")):primerNumero(texto), d=m?Number(m[2].replace(",",".")):null;
+    if(s===null)return "";
+    const mal=s<PA_PLAUSIBLE.sis[0]||s>PA_PLAUSIBLE.sis[1]||(d!==null&&(d<PA_PLAUSIBLE.dia[0]||d>PA_PLAUSIBLE.dia[1]||d>=s));
+    return mal?"Revise el valor: se espera sistólica/diastólica en mmHg (p. ej. 120/80).":"";
+  }
+  const r=RANGO_PLAUSIBLE[id]; if(!r)return "";
+  let n=primerNumero(texto); if(n===null)return "";
+  if(id==="peso"&&val("peso_u")==="lb")n/=2.2046;
+  if(id==="dyn_val"&&val("dyn_unit")==="lb")n*=0.453592;
+  if(n>=r[0]&&n<=r[1])return "";
+  return "Indeterminado: revise el valor o la unidad (se admite de "+r[0]+" a "+r[1]+" "+r[3]+").";
+}
+function fueraDeRango(id){return !!RANGO_PLAUSIBLE[id]&&avisoPlausibilidad(id)!=="";}
+function erroresPlausibilidad(){
+  return ["v_pa",...Object.keys(RANGO_PLAUSIBLE)].filter(id=>avisoPlausibilidad(id))
+    .map(id=>({id,etiqueta:id==="v_pa"?"presión arterial":RANGO_PLAUSIBLE[id][2],estado:"fuera_rango"}));
+}
+function marcarPlausibilidad(){
+  ["v_pa",...Object.keys(RANGO_PLAUSIBLE)].forEach(id=>{
+    const e=document.getElementById(id), campo=e&&e.closest(".field"); if(!campo)return;
+    const aviso=avisoPlausibilidad(id);
+    e.classList.toggle("lab-bad",!!aviso);
+    if(aviso)e.setAttribute("aria-invalid","true"); else e.removeAttribute("aria-invalid");
+    let msg=campo.querySelector(".lab-bad-msg");
+    if(aviso&&!msg){msg=document.createElement("div");msg.className="lab-bad-msg";msg.setAttribute("role","status");campo.appendChild(msg);}
+    if(msg){msg.textContent=aviso;msg.classList.toggle("on",!!aviso);}
+  });
+}
 function analizarNumeroLaboratorio(texto,permiteCero=false){
   const s=String(texto).trim();
   if(!s)return {estado:"vacio",valor:null};
@@ -2586,9 +2632,9 @@ function erroresLaboratoriosFinalizacion(){
   return errores;
 }
 function validarLaboratoriosFinalizacion(){
-  const errores=erroresLaboratoriosFinalizacion();
+  const errores=[...erroresPlausibilidad(),...erroresLaboratoriosFinalizacion()];
   if(!errores.length)return true;
-  alert("Corrija los siguientes laboratorios antes de continuar: "+
+  alert("Corrija los siguientes datos antes de continuar: "+
     errores.map(e=>e.etiqueta).join(", ")+".");
   const campo=document.getElementById(errores[0].id);
   if(campo){window.APTUS_SECTIONS?.revelar(campo);campo.focus();}
@@ -2629,7 +2675,7 @@ function autoPts(id){
 }
 
 /* ================= SCORE CALC ================= */
-function valorEscalasAPTUS(id){return ["l_cr","l_hb"].includes(id)&&numeroLaboratorio(id)===null?"":val(id);}
+function valorEscalasAPTUS(id){return fueraDeRango(id)?"":["l_cr","l_hb"].includes(id)&&numeroLaboratorio(id)===null?"":val(id);}
 function faltantesEscalaAPTUS(name){return AptusScaleReadiness.faltantes(name,SCORES,valorEscalasAPTUS);}
 function scoreTotal(name){
   if(faltantesEscalaAPTUS(name).length)return NaN;
@@ -2958,7 +3004,7 @@ function tfgCKDEPI(){
 function crclCockcroftGault(){
   const numeroValido=id=>{
     const texto=val(id);
-    if(!texto)return null;
+    if(!texto||fueraDeRango(id))return null;
     const numero=Number(String(texto).replace(",","."));
     return Number.isFinite(numero)?numero:null;
   };
@@ -3178,12 +3224,12 @@ function hayRenal(){
   if(chk("flag_renal")||chk("rn_dialisis"))return true;
   const t=tfgCKDEPI(); if(t!==null && t<60)return true;
   const cr=numeroLaboratorio("l_cr"); if(cr!==null && cr>1.3)return true;
-  const k=num("l_k"); if(k!==null && (k>5.3||k<3.3))return true;
+  const k=numeroLaboratorio("l_k"); if(k!==null && (k>5.3||k<3.3))return true;
   return false;
 }
 function planRenal(){
   if(!hayRenal())return null;
-  const tfg=tfgCKDEPI(), cr=numeroLaboratorio("l_cr"), k=num("l_k"), na=numeroLaboratorio("l_na"), dial=chk("rn_dialisis");
+  const tfg=tfgCKDEPI(), cr=numeroLaboratorio("l_cr"), k=numeroLaboratorio("l_k"), na=numeroLaboratorio("l_na"), dial=chk("rn_dialisis");
   const P={general:[],conducta:[],electrolitos:[],referir:[]};
   if(tfg!==null)P.general.push(`TFG estimada (CKD-EPI 2021): ${tfg} ml/min — estadio ${estadioERC(tfg)}. La TFG basal es el predictor más fuerte de lesión renal aguda postoperatoria.`);
   else P.general.push("Estime la TFG (ingrese creatinina, edad y sexo). La TFG basal es el predictor más fuerte de lesión renal aguda postoperatoria.");
@@ -3448,7 +3494,7 @@ function biomarcadoresAPTUS(){
   const riesgo = val("riesgoq");
   return evaluarBiomarcadoresAPTUS({
     bnp: estadoLaboratorio("l_bnp"), ntprobnp: estadoLaboratorio("l_ntprobnp"),
-    troponina: val("l_tn"), edad: Number(val("edad")),
+    troponina: val("l_tn"), edad: Number(fueraDeRango("edad")?"":val("edad")),
     riesgoElevado: /^(Intermedio|Alto)\b/.test(riesgo),
     ecv: chk("bio_ecv") || chk("rcri_isq") || chk("rcri_icc") || chk("rcri_acv"),
     sintomas: chk("bio_sintomas"), factores: chk("bio_factores")
@@ -3508,7 +3554,7 @@ function estudiosIndicados(){
   const edadEst=num("edad");
   add(sexo==="Femenino"&&edadEst!==null&&edadEst>=12&&edadEst<=55, "Mujer en edad reproductiva: prueba de embarazo antes de cirugía electiva.");
   // Nutrición (albúmina baja)
-  const alb=num("l_alb");
+  const alb=numeroLaboratorio("l_alb");
   add(alb!==null&&alb<3.5, "Albúmina baja: valoración nutricional; la desnutrición predice complicaciones — considerar prehabilitación/soporte nutricional antes de cirugía mayor.");
   // Esteroides crónicos
   add(chk("flag_esteroides"), "Uso crónico de glucocorticoides: valorar necesidad de dosis de estrés perioperatoria (riesgo de insuficiencia suprarrenal).");
@@ -3897,6 +3943,15 @@ function planAntitrombotico(){
   if(ap && stent) P.push("El puenteo de la antiagregación con otros antiagregantes o anticoagulantes no ha demostrado mejorar los desenlaces.");
   return P;
 }
+// Nivel sugerido por APTUS para cada tipo (editable). Lo usa también la ayuda «?».
+const RIESGO_SUG={
+    "Oftalmológica":"Bajo (<1%)","Dermatológica/plástica menor":"Bajo (<1%)",
+    "Endoscopía con sedación":"Bajo (<1%)","Mama":"Bajo (<1%)","Hernia de pared":"Bajo (<1%)",
+    "Ortopedia menor":"Bajo (<1%)","Vesícula (lap)":"Intermedio (1-5%)","Ginecológica":"Intermedio (1-5%)",
+    "Urológica (RTU)":"Intermedio (1-5%)","Cabeza y cuello/tiroides":"Intermedio (1-5%)",
+    "Columna":"Intermedio (1-5%)","Artroplastia cadera/rodilla":"Intermedio (1-5%)",
+    "Trauma mayor":"Alto (>5%)","Abdominal mayor":"Alto (>5%)","Vascular mayor":"Alto (>5%)","Bariátrica":"Alto (>5%)"
+  };
 function onTipoChange(){
   const t=val("tipo");
   // auto-set cirugía alto riesgo RCRI
@@ -3907,16 +3962,8 @@ function onTipoChange(){
 }
 function autoSugerirDesdeCirugia(t){
   // 1) Riesgo quirúrgico sugerido (editable)
-  const RIESGO_SUG={
-    "Oftalmológica":"Bajo (<1%)","Dermatológica/plástica menor":"Bajo (<1%)",
-    "Endoscopía con sedación":"Bajo (<1%)","Mama":"Bajo (<1%)","Hernia de pared":"Bajo (<1%)",
-    "Ortopedia menor":"Bajo (<1%)","Vesícula (lap)":"Intermedio (1-5%)","Ginecológica":"Intermedio (1-5%)",
-    "Urológica (RTU)":"Intermedio (1-5%)","Cabeza y cuello/tiroides":"Intermedio (1-5%)",
-    "Columna":"Intermedio (1-5%)","Artroplastia cadera/rodilla":"Intermedio (1-5%)",
-    "Trauma mayor":"Alto (>5%)","Abdominal mayor":"Alto (>5%)","Vascular mayor":"Alto (>5%)","Bariátrica":"Alto (>5%)"
-  };
   const rq=document.getElementById("riesgoq");
-  if(rq && RIESGO_SUG[t]!==undefined) rq.value=RIESGO_SUG[t];
+  if(rq) rq.value=RIESGO_SUG[t]||""; // «Otra/General» no tiene nivel sugerido: no conservar el del tipo anterior
   // 2) Tromboprofilaxis: pre-marca ítems Caprini (editable)
   setChk("c3", t==="Artroplastia cadera/rodilla"); // artroplastia mayor (5 pts)
   // Cirugía mayor (>45 min): 2 pts Caprini, para que la tromboprofilaxis se active en cirugías mayores
@@ -4360,6 +4407,7 @@ function aptusPrepararEncabezadosTablas(nota){
   });
 }
 function render(){
+  try{ marcarLabsInvalidos(); marcarPlausibilidad(); }catch(_e){}
   aptusActualizarIdentificacionImpresion();
   const cl=clinicaActual();
   try{
@@ -7969,6 +8017,7 @@ if(window.APTUS_NAV_P1451){
 
 
 
+<script src="modulos_js/aptus-ayuda-clasificacion.js?v=20261222"></script>
 <script src="modulos_js/aptus-print-tables.js?v=P1468A33"></script>
 <script>
 window.APTUS_OUTPUT_GUARD=AptusOutputGuard.iniciar({document,window,
