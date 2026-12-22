@@ -4623,27 +4623,34 @@ function render(){
 
   ${(function(){if(!secOn("tromboprofx"))return "";const lineasTP=planTromboprofilaxis();
     if(!lineasTP.length)return "";
+    const cap=scoreTotal("Caprini");
+    const nivel = cap>=5 ? "alto" : "moderado";
+    const conducta = cap>=5 ? "profilaxis farmacológica + mecánica" : "profilaxis mecánica ± farmacológica";
+    const opciones=lineasTP.filter(esOpcionTromboprofilaxis);
     const info=lineasTP.filter(t=>!esOpcionTromboprofilaxis(t));
-    const seleccionTP=lineasTP
-      .filter(t=>esOpcionTromboprofilaxis(t) && lineOn("tromboprofx",t))
-      .map(t=>{
-        const k=lineKey("tromboprofx",t);
-        return {original:t,texto:LINE_EDIT[k]||t};
-      });
-    const cuerpoRaw=[
-      ...info,
-      ...seleccionTP.map(x=>x.texto),
-      ...advertenciasTromboprofilaxis(seleccionTP,lineasTP)
-    ];
-    // Evitar líneas repetidas (p. ej. "Enoxaparina y función renal", que puede venir
-    // tanto en la guía general como en las advertencias por fármaco seleccionado).
-    const _vistos=new Set();
-    const cuerpo=cuerpoRaw.filter(x=>{ if(_vistos.has(x))return false; _vistos.add(x); return true; });
-    const aviso = seleccionTP.length ? "" : `<div class="muted">No se ha especificado un esquema farmacológico de tromboprofilaxis en esta valoración.</div>`;
+    const sel=opciones.filter(t=>lineOn("tromboprofx",t)).map(t=>{const k=lineKey("tromboprofx",t);return LINE_EDIT[k]||t;});
+    const find=p=>info.find(t=>t.startsWith(p));
+    const dur=find("Duración:");
+    const mec=find("Combinar siempre con profilaxis mecánica");
+    const cond=[
+      find("Enoxaparina y función renal:"),
+      find("HBPM y peso corporal:"),
+      find("Se prefiere HBPM")||find("Función renal reducida (CrCl"),
+      find("Inicio de profilaxis farmacológica:"),
+      find("Anestesia neuroaxial:")
+    ].filter(Boolean);
+    const resumenOpc=opciones.map(t=>t.replace(/^•\s*/,"").split(":")[0].trim());
+    const esquemaHtml = sel.length
+      ? `<div class="recs">${sel.map(x=>`<div class="ri">${esc(x)}</div>`).join("")}</div>`
+      : `<div class="muted">Pendiente de selección por el médico. Opciones habituales: ${esc(resumenOpc.join("; "))}.</div>`;
+    const sub=(t,html)=>html?`<div class="arr-sub">${t}</div>${html}`:"";
+    const linea=x=>`<div class="recs"><div class="ri">${esc(x)}</div></div>`;
     return `<h2>Tromboprofilaxis farmacológica</h2>
-    <div class="muted" style="margin-bottom:5px">Alternativas para valoración por el equipo quirúrgico. Caprini: ${scoreDisplay("Caprini")}. La indicación definitiva depende del procedimiento, riesgo hemorrágico y contraindicaciones.</div>
-    ${cuerpo.length?`<div class="recs">${cuerpo.map(x=>`<div class="ri">${esc(x)}</div>`).join("")}</div>`:""}
-    ${aviso}`;})()}
+    <div class="muted" style="margin-bottom:5px">Caprini ${scoreDisplay("Caprini")} → riesgo ${nivel}. Conducta sugerida: ${conducta}. La indicación y el fármaco finales corresponden al equipo quirúrgico (ASH 2022; CHEST 2022).</div>
+    ${sub("Esquema farmacológico",esquemaHtml)}
+    ${dur?sub("Duración",linea(dur)):""}
+    ${mec?sub("Profilaxis mecánica",linea(mec)):""}
+    ${cond.length?sub("Condiciones a validar",`<div class="recs">${cond.map(x=>`<div class="ri">${esc(x)}</div>`).join("")}</div>`):""}`;})()}
 
   ${(function(){if(!secOn("antitrombo"))return "";
     const pa=filtLines("antitrombo",planAntitrombotico());
